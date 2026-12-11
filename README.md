@@ -32,7 +32,7 @@ AgentForge addresses that problem by combining adaptive agent orchestration with
 
 ![AgentForge Mission Control — Intelligence Canvas](docs/screenshots/mission-canvas.png)
 
-*Execution and routing workspace. The bundled local demo uses scripted model responses with real Docker verification; live model results are reported separately below.*
+*AgentForge Mission Control — an interactive Intelligence Canvas visualizing adaptive workflow routing, agent execution, verification evidence, and human approval checkpoints. The local demo uses scripted model responses with real Docker verification.*
 
 ## Release at a glance
 
