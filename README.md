@@ -30,7 +30,7 @@ AgentForge addresses that problem by combining adaptive agent orchestration with
 
 > **Core principle:** A model's assertion that code works is not evidence. AgentForge records actual verification results before a candidate can progress toward publication.
 
-![AgentForge execution workspace](docs/screenshots/execution-routing.png)
+![AgentForge Mission Control — Intelligence Canvas](docs/screenshots/mission-canvas.png)
 
 *Execution and routing workspace. The bundled local demo uses scripted model responses with real Docker verification; live model results are reported separately below.*
 
