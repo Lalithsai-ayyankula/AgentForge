@@ -1,0 +1,101 @@
+[
+  {
+    "name": "case_01",
+    "steps": [
+      {
+        "request": {
+          "method": "POST",
+          "path": "/subscribers",
+          "json": {
+            "email": "Ada@example.org"
+          }
+        },
+        "expect": {
+          "status": 201,
+          "body": {
+            "email": "Ada@example.org"
+          }
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/subscribers",
+          "json": {
+            "email": " ada@EXAMPLE.org "
+          }
+        },
+        "expect": {
+          "status": 409,
+          "body": {
+            "detail": "Subscriber already exists"
+          }
+        }
+      },
+      {
+        "request": {
+          "method": "GET",
+          "path": "/subscribers"
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "items": [
+              "Ada@example.org"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_02",
+    "steps": [
+      {
+        "request": {
+          "method": "POST",
+          "path": "/subscribers",
+          "json": {
+            "email": "x@example.org"
+          }
+        },
+        "expect": {
+          "status": 201,
+          "body": {
+            "email": "x@example.org"
+          }
+        }
+      },
+      {
+        "request": {
+          "method": "POST",
+          "path": "/subscribers",
+          "json": {
+            "email": "y@example.org"
+          }
+        },
+        "expect": {
+          "status": 201,
+          "body": {
+            "email": "y@example.org"
+          }
+        }
+      },
+      {
+        "request": {
+          "method": "GET",
+          "path": "/subscribers"
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "items": [
+              "x@example.org",
+              "y@example.org"
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

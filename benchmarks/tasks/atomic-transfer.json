@@ -1,0 +1,114 @@
+{
+  "id": "atomic-transfer",
+  "repository": "fixture/atomic-transfer",
+  "base": "c627ecda448ba9eaa91be200962197475249e5652700b4f6c6f21c4f97e70bf7",
+  "ticket": {
+    "title": "Make a ledger transfer atomic",
+    "description": "The ledger debits the source even if the destination account is missing. Roll back the debit when credit cannot complete, using one transaction."
+  },
+  "specification": {
+    "problem": "The ledger debits the source even if the destination account is missing. Roll back the debit when credit cannot complete, using one transaction.",
+    "outcome": "Make a ledger transfer atomic",
+    "functional_requirements": [
+      "Transfer 3 balance units from account 1 to account 2 when target=2.",
+      "If target is absent or is account 1, return transferred=false with both balances unchanged.",
+      "Debit and credit must occur within one SQLite transaction.",
+      "Preserve the transferred, source_balance and target_balance response fields."
+    ],
+    "nonfunctional_requirements": [
+      "Preserve the existing health endpoint and happy-path contract."
+    ],
+    "acceptance_criteria": [
+      "Transfer 3 balance units from account 1 to account 2 when target=2.",
+      "If target is absent or is account 1, return transferred=false with both balances unchanged.",
+      "Debit and credit must occur within one SQLite transaction.",
+      "Preserve the transferred, source_balance and target_balance response fields."
+    ],
+    "constraints": [
+      "Edit only the allowed source files. Preserve unrelated behavior."
+    ],
+    "relevant_files": [
+      "app.py"
+    ],
+    "edge_cases": [
+      "Transfer 3 balance units from account 1 to account 2 when target=2.",
+      "If target is absent or is account 1, return transferred=false with both balances unchanged.",
+      "Debit and credit must occur within one SQLite transaction.",
+      "Preserve the transferred, source_balance and target_balance response fields."
+    ],
+    "failure_scenarios": [],
+    "verification": [
+      "Repository regression tests, protected HTTP scenarios and Bandit."
+    ],
+    "ambiguities": [],
+    "risk": "low",
+    "complexity": "medium"
+  },
+  "approval": {
+    "actor": "benchmark-fixture-policy",
+    "at": "2026-12-11T00:00:00+05:30",
+    "version": 1,
+    "digest": "c30fe469d59562d14ac4761b4750493c998473b1812e07235bbd996ff307281a"
+  },
+  "repository_policy": {
+    "files": [
+      "app.py"
+    ]
+  },
+  "model": {
+    "provider": "gemini",
+    "name": "gemini-3-flash-preview"
+  },
+  "prompt_version": "agentforge-workflow-v1",
+  "pipeline": "standard-multi-stage",
+  "timeout_seconds": 300,
+  "sandbox_timeout_seconds": 30,
+  "max_retries": 3,
+  "max_tokens": 60000,
+  "max_estimated_cost_usd": 1.0,
+  "input_usd_per_million": 0.5,
+  "output_usd_per_million": 3.0,
+  "sandbox_image": "agentforge-python:local",
+  "required_regression_passes": 2,
+  "snapshot_sha256": {
+    "app.py": "acbaf53cce3c4e0a7dfa911530e126ba9c8f00a68768e98e50c688ce3e90b494",
+    "test_regression.py": "57b44da4e6d0b3b4ff3a03cb581a1b76653c35aa3616338b8d7a8b6979019adf"
+  },
+  "protected_tests": "protected_tests/atomic-transfer/cases.json",
+  "verification": [
+    [
+      "python",
+      "-I",
+      "-m",
+      "bandit",
+      "-q",
+      "-r",
+      "/src"
+    ],
+    [
+      "python",
+      "-I",
+      "-m",
+      "pytest",
+      "-c",
+      "/dev/null",
+      "-p",
+      "no:cacheprovider",
+      "-q"
+    ],
+    [
+      "protected_http_oracle"
+    ]
+  ],
+  "dependencies": {
+    "python": "3.11",
+    "fastapi": "0.115.12",
+    "httpx": "0.28.1",
+    "bandit": "1.8.3",
+    "pytest": "8.3.5"
+  },
+  "origin": "synthetic",
+  "category": "transaction-consistency",
+  "difficulty": "medium",
+  "app_module": "app"
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "name": "case_01",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/products/3"
+        },
+        "expect": {
+          "status": 404,
+          "body": {
+            "detail": "Product not found"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_02",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/products/99"
+        },
+        "expect": {
+          "status": 404,
+          "body": {
+            "detail": "Product not found"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_03",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/products/0"
+        },
+        "expect": {
+          "status": 422
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_04",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/products/2"
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "id": 2,
+            "name": "monitor"
+          }
+        }
+      }
+    ]
+  }
+]

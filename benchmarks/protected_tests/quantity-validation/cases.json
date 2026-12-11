@@ -1,0 +1,94 @@
+[
+  {
+    "name": "case_01",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/quote?quantity=0"
+        },
+        "expect": {
+          "status": 422
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_02",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/quote?quantity=26"
+        },
+        "expect": {
+          "status": 422
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_03",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/quote?quantity=25"
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "quantity": 25,
+            "total": 75
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_04",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/quote?quantity=1"
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "quantity": 1,
+            "total": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_05",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/quote"
+        },
+        "expect": {
+          "status": 422
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_06",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/quote?quantity=no"
+        },
+        "expect": {
+          "status": 422
+        }
+      }
+    ]
+  }
+]

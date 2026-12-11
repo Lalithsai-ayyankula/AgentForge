@@ -1,0 +1,59 @@
+[
+  {
+    "name": "case_01",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/lookup?key=item-0"
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "value": 0,
+            "examined": 1
+          },
+          "indexed": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_02",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/lookup?key=item-4095"
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "value": 8190,
+            "examined": 1
+          },
+          "indexed": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_03",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/lookup?key=missing"
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "value": null,
+            "examined": 1
+          },
+          "indexed": true
+        }
+      }
+    ]
+  }
+]

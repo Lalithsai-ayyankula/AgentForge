@@ -1,0 +1,51 @@
+{
+  "inference": "scripted",
+  "docker": [
+    {
+      "command": [
+        "python",
+        "-I",
+        "-m",
+        "bandit",
+        "-q",
+        "-r",
+        "/src"
+      ],
+      "status": "passed"
+    },
+    {
+      "command": [
+        "protected_demo_oracle"
+      ],
+      "status": "passed"
+    }
+  ],
+  "unauthenticated_request": "rejected",
+  "premature_execution": "rejected",
+  "stale_final_digest": "rejected",
+  "publication": "local demo publication rejected",
+  "keyboard_palette": "passed",
+  "graph_inspector": "passed",
+  "split_diff": "passed",
+  "settings_theme": "passed",
+  "browser_errors": 0,
+  "viewport_no_horizontal_overflow": {
+    "390": true,
+    "768": true,
+    "1280": true,
+    "1440": true,
+    "1920": true
+  },
+  "screens": [
+    "entry",
+    "mission control",
+    "repositories",
+    "create task",
+    "intelligence canvas",
+    "forge studio",
+    "intelligence lab",
+    "neural telemetry",
+    "failure learning",
+    "settings"
+  ]
+}

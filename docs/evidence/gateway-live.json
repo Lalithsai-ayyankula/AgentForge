@@ -1,0 +1,53 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "retried": false,
+  "fallback": false,
+  "estimated_limit_usd": 0.02,
+  "source_sha256": "afe2292983dcf0bb10216e8ff067a6e72de5db9464196f8c9dc2f77a5332f4aa",
+  "spec_sha256": "321f356d7d8016694df72e3071ac236dda5c945cec8d969af8c0edfcdf16c0b3",
+  "verification": [
+    {
+      "command": [
+        "python",
+        "-I",
+        "-m",
+        "bandit",
+        "-q",
+        "-r",
+        "/src"
+      ],
+      "status": "passed"
+    },
+    {
+      "command": [
+        "protected_demo_oracle"
+      ],
+      "status": "passed"
+    }
+  ],
+  "status": "passed",
+  "duration_seconds": 4.625,
+  "calls": [
+    {
+      "stage": "coding",
+      "provider": "ai_gateway",
+      "model": "openai/gpt-oss-120b",
+      "retry": 0,
+      "selected_provider": "groq",
+      "gateway_request_id": "d2e65276-cd4e-43c5-b957-65b1b52e7c33",
+      "input_tokens": 1071,
+      "output_tokens": 290,
+      "gateway_retries": 0,
+      "cache_status": "disabled",
+      "routing_policy": "configured",
+      "estimated_cost_usd": 0.00055933,
+      "partial_estimated_cost_usd": null,
+      "budget_contract": 1,
+      "budget_reserved_tokens": 9286,
+      "budget_reserved_estimated_usd": 0.00496438,
+      "status": "completed",
+      "duration_seconds": 1.734
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "catalog-search",
+  "repository": "fixture/catalog-search",
+  "base": "f7b946cf07096ec630a44e65cd0cfb368dac891034fd6bcb31f4b1d64397a6fc",
+  "ticket": {
+    "title": "Search and filter the catalog",
+    "description": "The catalog API ignores query and category filters. Implement case-insensitive search with optional category filtering."
+  },
+  "specification": {
+    "problem": "The catalog API ignores query and category filters. Implement case-insensitive search with optional category filtering.",
+    "outcome": "Search and filter the catalog",
+    "functional_requirements": [
+      "Trim and casefold query and category values.",
+      "q matches name substrings and category matches exactly after normalization; combine both filters with AND.",
+      "Empty filters are ignored. Preserve catalog order and the items response wrapper."
+    ],
+    "nonfunctional_requirements": [
+      "Preserve the existing health endpoint and happy-path contract."
+    ],
+    "acceptance_criteria": [
+      "Trim and casefold query and category values.",
+      "q matches name substrings and category matches exactly after normalization; combine both filters with AND.",
+      "Empty filters are ignored. Preserve catalog order and the items response wrapper."
+    ],
+    "constraints": [
+      "Edit only the allowed source files. Preserve unrelated behavior."
+    ],
+    "relevant_files": [
+      "app.py"
+    ],
+    "edge_cases": [
+      "Trim and casefold query and category values.",
+      "q matches name substrings and category matches exactly after normalization; combine both filters with AND.",
+      "Empty filters are ignored. Preserve catalog order and the items response wrapper."
+    ],
+    "failure_scenarios": [],
+    "verification": [
+      "Repository regression tests, protected HTTP scenarios and Bandit."
+    ],
+    "ambiguities": [],
+    "risk": "low",
+    "complexity": "medium"
+  },
+  "approval": {
+    "actor": "benchmark-fixture-policy",
+    "at": "2026-12-11T00:00:00+05:30",
+    "version": 1,
+    "digest": "425c83603b9469242371344545273fc137443ddfb8afe848359e8865f289b6b8"
+  },
+  "repository_policy": {
+    "files": [
+      "app.py"
+    ]
+  },
+  "model": {
+    "provider": "gemini",
+    "name": "gemini-3-flash-preview"
+  },
+  "prompt_version": "agentforge-workflow-v1",
+  "pipeline": "standard-multi-stage",
+  "timeout_seconds": 300,
+  "sandbox_timeout_seconds": 30,
+  "max_retries": 3,
+  "max_tokens": 60000,
+  "max_estimated_cost_usd": 1.0,
+  "input_usd_per_million": 0.5,
+  "output_usd_per_million": 3.0,
+  "sandbox_image": "agentforge-python:local",
+  "required_regression_passes": 2,
+  "snapshot_sha256": {
+    "app.py": "8c42a7acac07966e7038312e936417f6f88d3d57adcc2867496ff7d40cbe6a54",
+    "test_regression.py": "7fc9c4dbfee79dc7ad5ffe5b6bf7998499608723994a2e7f8c512106785ec1dc"
+  },
+  "protected_tests": "protected_tests/catalog-search/cases.json",
+  "verification": [
+    [
+      "python",
+      "-I",
+      "-m",
+      "bandit",
+      "-q",
+      "-r",
+      "/src"
+    ],
+    [
+      "python",
+      "-I",
+      "-m",
+      "pytest",
+      "-c",
+      "/dev/null",
+      "-p",
+      "no:cacheprovider",
+      "-q"
+    ],
+    [
+      "protected_http_oracle"
+    ]
+  ],
+  "dependencies": {
+    "python": "3.11",
+    "fastapi": "0.115.12",
+    "httpx": "0.28.1",
+    "bandit": "1.8.3",
+    "pytest": "8.3.5"
+  },
+  "origin": "synthetic",
+  "category": "search-filtering",
+  "difficulty": "medium",
+  "app_module": "app"
+}

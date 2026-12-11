@@ -1,0 +1,114 @@
+{
+  "id": "duplicate-subscriber",
+  "repository": "fixture/duplicate-subscriber",
+  "base": "e3d676a0761486ebe6e1e77252642dbe5ae2d45189b402925d124e1de236fdfb",
+  "ticket": {
+    "title": "Prevent duplicate subscribers",
+    "description": "The subscription endpoint accepts duplicate emails that differ in case or surrounding whitespace."
+  },
+  "specification": {
+    "problem": "The subscription endpoint accepts duplicate emails that differ in case or surrounding whitespace.",
+    "outcome": "Prevent duplicate subscribers",
+    "functional_requirements": [
+      "Use stripped casefolded email values as uniqueness keys.",
+      "On duplicate, return 409 with detail 'Subscriber already exists'.",
+      "Retain the first submitted spelling in stored output and do not create an extra record.",
+      "Distinct addresses remain accepted in insertion order."
+    ],
+    "nonfunctional_requirements": [
+      "Preserve the existing health endpoint and happy-path contract."
+    ],
+    "acceptance_criteria": [
+      "Use stripped casefolded email values as uniqueness keys.",
+      "On duplicate, return 409 with detail 'Subscriber already exists'.",
+      "Retain the first submitted spelling in stored output and do not create an extra record.",
+      "Distinct addresses remain accepted in insertion order."
+    ],
+    "constraints": [
+      "Edit only the allowed source files. Preserve unrelated behavior."
+    ],
+    "relevant_files": [
+      "app.py"
+    ],
+    "edge_cases": [
+      "Use stripped casefolded email values as uniqueness keys.",
+      "On duplicate, return 409 with detail 'Subscriber already exists'.",
+      "Retain the first submitted spelling in stored output and do not create an extra record.",
+      "Distinct addresses remain accepted in insertion order."
+    ],
+    "failure_scenarios": [],
+    "verification": [
+      "Repository regression tests, protected HTTP scenarios and Bandit."
+    ],
+    "ambiguities": [],
+    "risk": "low",
+    "complexity": "medium"
+  },
+  "approval": {
+    "actor": "benchmark-fixture-policy",
+    "at": "2026-12-11T00:00:00+05:30",
+    "version": 1,
+    "digest": "0561beb9082fa012d708e282cfd448fa63b45b8343758d6c5654fb963e41b0ae"
+  },
+  "repository_policy": {
+    "files": [
+      "app.py"
+    ]
+  },
+  "model": {
+    "provider": "gemini",
+    "name": "gemini-3-flash-preview"
+  },
+  "prompt_version": "agentforge-workflow-v1",
+  "pipeline": "standard-multi-stage",
+  "timeout_seconds": 300,
+  "sandbox_timeout_seconds": 30,
+  "max_retries": 3,
+  "max_tokens": 60000,
+  "max_estimated_cost_usd": 1.0,
+  "input_usd_per_million": 0.5,
+  "output_usd_per_million": 3.0,
+  "sandbox_image": "agentforge-python:local",
+  "required_regression_passes": 2,
+  "snapshot_sha256": {
+    "app.py": "e8defab9eaa89acc524313e49797c7e546245e4ed3405b6712afb1dbf32c85a6",
+    "test_regression.py": "018bf347cfe8915ed8c90ab5f2e9bd772910b61c75cc7a7b73df019f9e60498d"
+  },
+  "protected_tests": "protected_tests/duplicate-subscriber/cases.json",
+  "verification": [
+    [
+      "python",
+      "-I",
+      "-m",
+      "bandit",
+      "-q",
+      "-r",
+      "/src"
+    ],
+    [
+      "python",
+      "-I",
+      "-m",
+      "pytest",
+      "-c",
+      "/dev/null",
+      "-p",
+      "no:cacheprovider",
+      "-q"
+    ],
+    [
+      "protected_http_oracle"
+    ]
+  ],
+  "dependencies": {
+    "python": "3.11",
+    "fastapi": "0.115.12",
+    "httpx": "0.28.1",
+    "bandit": "1.8.3",
+    "pytest": "8.3.5"
+  },
+  "origin": "synthetic",
+  "category": "duplicate-prevention",
+  "difficulty": "medium",
+  "app_module": "app"
+}

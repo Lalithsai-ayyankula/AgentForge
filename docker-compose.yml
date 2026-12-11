@@ -1,0 +1,14 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: ${AGENTFORGE_ENV_FILE:-.env}
+    environment:
+      AGENTFORGE_DB: /app/data/agentforge.sqlite3
+      BENCHMARK_RESULTS_DIRECTORY: /app/benchmark-results
+    volumes:
+      - ./data:/app/data
+      - ./benchmarks/results:/app/benchmark-results:ro
+    ports:
+      - "127.0.0.1:8000:8000"

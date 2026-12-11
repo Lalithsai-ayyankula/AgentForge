@@ -1,0 +1,84 @@
+[
+  {
+    "name": "case_01",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/catalog?q=%20DESK%20&category=%20OFFICE%20"
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "items": [
+              {
+                "name": "Desk Mat",
+                "category": "office"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_02",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/catalog?q=lamp"
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "items": [
+              {
+                "name": "Desk Lamp",
+                "category": "home"
+              },
+              {
+                "name": "Lamp Shade",
+                "category": "home"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_03",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/catalog?q=shade&category=office"
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "items": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_04",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/catalog?category=nope"
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "items": []
+          }
+        }
+      }
+    ]
+  }
+]

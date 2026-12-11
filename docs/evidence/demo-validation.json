@@ -1,0 +1,31 @@
+{
+  "inference": "scripted",
+  "historical_bundle": true,
+  "workflow": "agentforge-adaptive-v1",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-I",
+        "-m",
+        "bandit",
+        "-q",
+        "-r",
+        "/src"
+      ],
+      "status": "passed"
+    },
+    {
+      "command": [
+        "protected_demo_oracle"
+      ],
+      "status": "passed"
+    }
+  ],
+  "authenticated_api": "passed",
+  "matched_historical_data": "available",
+  "browser_render": "passed",
+  "mobile_no_horizontal_overflow": true,
+  "publication_gate": "demo publication rejected",
+  "final_status": "verified"
+}

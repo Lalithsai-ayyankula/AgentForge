@@ -1,0 +1,8 @@
+[
+  {"name":"default", "query":{}, "status":200, "body":{"items":["keyboard","monitor"],"total":4}},
+  {"name":"next_page", "query":{"offset":2,"limit":2}, "status":200, "body":{"items":["mouse","webcam"],"total":4}},
+  {"name":"partial_page", "query":{"offset":3,"limit":5}, "status":200, "body":{"items":["webcam"],"total":4}},
+  {"name":"exact_end", "query":{"offset":4}, "status":200, "body":{"items":[],"total":4}},
+  {"name":"past_end", "query":{"offset":9}, "status":200, "body":{"items":[],"total":4}},
+  {"name":"zero_limit", "query":{"offset":1,"limit":0}, "status":200, "body":{"items":[],"total":4}}
+]

@@ -1,0 +1,114 @@
+{
+  "id": "indexed-lookup",
+  "repository": "fixture/indexed-lookup",
+  "base": "54bb299681d696b9fa1945aab34da1c65fe869521d389b7fc0aba1854fc484a0",
+  "ticket": {
+    "title": "Eliminate full scans in item lookup",
+    "description": "The lookup endpoint scans every record even though the catalog is already indexed by key."
+  },
+  "specification": {
+    "problem": "The lookup endpoint scans every record even though the catalog is already indexed by key.",
+    "outcome": "Eliminate full scans in item lookup",
+    "functional_requirements": [
+      "Use a constant-work dictionary lookup against the existing catalog.",
+      "Respond with the matching value or null for missing keys.",
+      "The existing examined count reports the number of key probes and should be 1 per request.",
+      "Preserve the public endpoint and response fields."
+    ],
+    "nonfunctional_requirements": [
+      "Preserve the existing health endpoint and happy-path contract."
+    ],
+    "acceptance_criteria": [
+      "Use a constant-work dictionary lookup against the existing catalog.",
+      "Respond with the matching value or null for missing keys.",
+      "The existing examined count reports the number of key probes and should be 1 per request.",
+      "Preserve the public endpoint and response fields."
+    ],
+    "constraints": [
+      "Edit only the allowed source files. Preserve unrelated behavior."
+    ],
+    "relevant_files": [
+      "app.py"
+    ],
+    "edge_cases": [
+      "Use a constant-work dictionary lookup against the existing catalog.",
+      "Respond with the matching value or null for missing keys.",
+      "The existing examined count reports the number of key probes and should be 1 per request.",
+      "Preserve the public endpoint and response fields."
+    ],
+    "failure_scenarios": [],
+    "verification": [
+      "Repository regression tests, protected HTTP scenarios and Bandit."
+    ],
+    "ambiguities": [],
+    "risk": "low",
+    "complexity": "large"
+  },
+  "approval": {
+    "actor": "benchmark-fixture-policy",
+    "at": "2026-12-11T00:00:00+05:30",
+    "version": 1,
+    "digest": "212c7cff96c62d78f24adb83e4d99260b67c9a9f4b9756b3a10608f97fecfe2a"
+  },
+  "repository_policy": {
+    "files": [
+      "app.py"
+    ]
+  },
+  "model": {
+    "provider": "gemini",
+    "name": "gemini-3-flash-preview"
+  },
+  "prompt_version": "agentforge-workflow-v1",
+  "pipeline": "standard-multi-stage",
+  "timeout_seconds": 300,
+  "sandbox_timeout_seconds": 30,
+  "max_retries": 3,
+  "max_tokens": 60000,
+  "max_estimated_cost_usd": 1.0,
+  "input_usd_per_million": 0.5,
+  "output_usd_per_million": 3.0,
+  "sandbox_image": "agentforge-python:local",
+  "required_regression_passes": 2,
+  "snapshot_sha256": {
+    "app.py": "b50f082b977b66209d419f0fabff65f568daf0a20347a0960d1ef39e6c30f2d9",
+    "test_regression.py": "fff460e54455d18b883ca7c550b8a18ce80db5c609cb7ef8fc89dde2fa4b57ac"
+  },
+  "protected_tests": "protected_tests/indexed-lookup/cases.json",
+  "verification": [
+    [
+      "python",
+      "-I",
+      "-m",
+      "bandit",
+      "-q",
+      "-r",
+      "/src"
+    ],
+    [
+      "python",
+      "-I",
+      "-m",
+      "pytest",
+      "-c",
+      "/dev/null",
+      "-p",
+      "no:cacheprovider",
+      "-q"
+    ],
+    [
+      "protected_http_oracle"
+    ]
+  ],
+  "dependencies": {
+    "python": "3.11",
+    "fastapi": "0.115.12",
+    "httpx": "0.28.1",
+    "bandit": "1.8.3",
+    "pytest": "8.3.5"
+  },
+  "origin": "synthetic",
+  "category": "performance",
+  "difficulty": "hard",
+  "app_module": "app"
+}

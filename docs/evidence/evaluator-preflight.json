@@ -1,0 +1,42 @@
+[
+  {
+    "task": "pagination",
+    "passed": true
+  },
+  {
+    "task": "admin-permission",
+    "passed": true
+  },
+  {
+    "task": "atomic-transfer",
+    "passed": true
+  },
+  {
+    "task": "cart-discount",
+    "passed": true
+  },
+  {
+    "task": "catalog-search",
+    "passed": true
+  },
+  {
+    "task": "duplicate-subscriber",
+    "passed": true
+  },
+  {
+    "task": "indexed-lookup",
+    "passed": true
+  },
+  {
+    "task": "missing-product",
+    "passed": true
+  },
+  {
+    "task": "quantity-validation",
+    "passed": true
+  },
+  {
+    "task": "shipping-total",
+    "passed": true
+  }
+]

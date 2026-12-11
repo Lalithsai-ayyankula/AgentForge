@@ -1,0 +1,111 @@
+{
+  "id": "missing-product",
+  "repository": "fixture/missing-product",
+  "base": "b6ba44d36277ab68bdbe10293ca17ac030d1db238d3cc9caa158d0652b78594d",
+  "ticket": {
+    "title": "Return a structured product-not-found error",
+    "description": "Looking up a missing product raises an unhandled KeyError. Return a stable HTTP error for absent IDs."
+  },
+  "specification": {
+    "problem": "Looking up a missing product raises an unhandled KeyError. Return a stable HTTP error for absent IDs.",
+    "outcome": "Return a structured product-not-found error",
+    "functional_requirements": [
+      "Return 404 with detail 'Product not found' for unknown positive IDs.",
+      "Preserve successful item responses.",
+      "Keep existing positive ID validation."
+    ],
+    "nonfunctional_requirements": [
+      "Preserve the existing health endpoint and happy-path contract."
+    ],
+    "acceptance_criteria": [
+      "Return 404 with detail 'Product not found' for unknown positive IDs.",
+      "Preserve successful item responses.",
+      "Keep existing positive ID validation."
+    ],
+    "constraints": [
+      "Edit only the allowed source files. Preserve unrelated behavior."
+    ],
+    "relevant_files": [
+      "app.py"
+    ],
+    "edge_cases": [
+      "Return 404 with detail 'Product not found' for unknown positive IDs.",
+      "Preserve successful item responses.",
+      "Keep existing positive ID validation."
+    ],
+    "failure_scenarios": [],
+    "verification": [
+      "Repository regression tests, protected HTTP scenarios and Bandit."
+    ],
+    "ambiguities": [],
+    "risk": "low",
+    "complexity": "small"
+  },
+  "approval": {
+    "actor": "benchmark-fixture-policy",
+    "at": "2026-12-11T00:00:00+05:30",
+    "version": 1,
+    "digest": "aca17b09fb2fa1013fc8a5f0f6192d42b8c63d4337f9e1977290d2a81adf77e6"
+  },
+  "repository_policy": {
+    "files": [
+      "app.py"
+    ]
+  },
+  "model": {
+    "provider": "gemini",
+    "name": "gemini-3-flash-preview"
+  },
+  "prompt_version": "agentforge-workflow-v1",
+  "pipeline": "standard-multi-stage",
+  "timeout_seconds": 300,
+  "sandbox_timeout_seconds": 30,
+  "max_retries": 3,
+  "max_tokens": 60000,
+  "max_estimated_cost_usd": 1.0,
+  "input_usd_per_million": 0.5,
+  "output_usd_per_million": 3.0,
+  "sandbox_image": "agentforge-python:local",
+  "required_regression_passes": 2,
+  "snapshot_sha256": {
+    "app.py": "046c210ed20fa2f4458093298a99f76c1d33e9783b022354f50e365819e84342",
+    "test_regression.py": "470d15858b664e81747d9315bee542df22361b8cd2643640efc833ba9a6b212f"
+  },
+  "protected_tests": "protected_tests/missing-product/cases.json",
+  "verification": [
+    [
+      "python",
+      "-I",
+      "-m",
+      "bandit",
+      "-q",
+      "-r",
+      "/src"
+    ],
+    [
+      "python",
+      "-I",
+      "-m",
+      "pytest",
+      "-c",
+      "/dev/null",
+      "-p",
+      "no:cacheprovider",
+      "-q"
+    ],
+    [
+      "protected_http_oracle"
+    ]
+  ],
+  "dependencies": {
+    "python": "3.11",
+    "fastapi": "0.115.12",
+    "httpx": "0.28.1",
+    "bandit": "1.8.3",
+    "pytest": "8.3.5"
+  },
+  "origin": "synthetic",
+  "category": "error-handling",
+  "difficulty": "easy",
+  "app_module": "app"
+}

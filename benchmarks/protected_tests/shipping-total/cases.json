@@ -1,0 +1,73 @@
+[
+  {
+    "name": "case_01",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/checkout?subtotal_cents=4999"
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "subtotal_cents": 4999,
+            "shipping_cents": 499,
+            "total_cents": 5498
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_02",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/checkout?subtotal_cents=5000"
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "subtotal_cents": 5000,
+            "shipping_cents": 0,
+            "total_cents": 5000
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_03",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/checkout?subtotal_cents=7400"
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "subtotal_cents": 7400,
+            "shipping_cents": 0,
+            "total_cents": 7400
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_04",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/checkout?subtotal_cents=-1"
+        },
+        "expect": {
+          "status": 422
+        }
+      }
+    ]
+  }
+]

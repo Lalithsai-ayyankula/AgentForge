@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.deps/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.sqlite3*
+node_modules/
+dist/
+data/
+benchmarks/results/

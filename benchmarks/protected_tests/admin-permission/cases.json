@@ -1,0 +1,79 @@
+[
+  {
+    "name": "case_01",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/admin/summary"
+        },
+        "expect": {
+          "status": 401,
+          "body": {
+            "detail": "Authentication required"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_02",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/admin/summary",
+          "headers": {
+            "X-Demo-Identity": "unknown"
+          }
+        },
+        "expect": {
+          "status": 401,
+          "body": {
+            "detail": "Authentication required"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_03",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/admin/summary",
+          "headers": {
+            "X-Demo-Identity": "demo-viewer"
+          }
+        },
+        "expect": {
+          "status": 403,
+          "body": {
+            "detail": "Admin role required"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_04",
+    "steps": [
+      {
+        "request": {
+          "method": "GET",
+          "path": "/admin/summary",
+          "headers": {
+            "X-Demo-Identity": "demo-admin"
+          }
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "active": 4
+          }
+        }
+      }
+    ]
+  }
+]

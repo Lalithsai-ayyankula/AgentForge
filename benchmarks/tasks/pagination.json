@@ -1,0 +1,128 @@
+{
+  "id": "pagination",
+  "origin": "historical",
+  "category": "pagination",
+  "difficulty": "easy",
+  "repository": "k7214848-cyber/agentforge-pr-demo",
+  "base": "363f5619fb46535f9ce02179df8619abae467432",
+  "ticket": {
+    "title": "Apply offset when listing inventory",
+    "description": "GET /items ignores offset. Apply offset and limit, preserve the default page and total count, and return an empty page past the last item. Keep negative inputs outside the scope of this ticket."
+  },
+  "specification": {
+    "problem": "The 'GET /items' endpoint in the inventory service ignores the 'offset' query parameter, causing it to always return items from the beginning of the list regardless of the requested starting point.",
+    "outcome": "The 'GET /items' endpoint correctly implements pagination by applying both 'offset' and 'limit', returning the appropriate subset of items while maintaining a constant 'total' count representing the entire inventory.",
+    "functional_requirements": [
+      "The 'offset' parameter must be used to skip the specified number of items from the start of the inventory list.",
+      "The 'limit' parameter must be used to restrict the maximum number of items returned in a single response.",
+      "The 'total' field in the response must remain the count of all items in the inventory before pagination is applied.",
+      "If 'offset' is greater than or equal to the total number of items, the 'items' list must be empty.",
+      "Default values must be maintained: offset=0 and limit=2."
+    ],
+    "nonfunctional_requirements": [
+      "The JSON response schema must be preserved (a dictionary containing 'items' and 'total').",
+      "Pagination logic must be implemented using efficient Python slicing.",
+      "Compatibility with FastAPI's automatic query parameter parsing must be maintained."
+    ],
+    "acceptance_criteria": [
+      "GET /items?offset=0&limit=2 returns the first two items and total count.",
+      "GET /items?offset=2&limit=2 returns the 3rd and 4th items (if they exist) and the full total count.",
+      "GET /items?offset=X where X >= total returns items: [] and the full total count.",
+      "The default response when no parameters are provided matches offset=0 and limit=2."
+    ],
+    "constraints": [
+      "Modifications must be restricted to 'inventory.py'.",
+      "Negative values for offset and limit are out of scope and do not need specific handling logic beyond standard FastAPI/Python behavior.",
+      "The solution must not change the underlying data structure of the inventory.",
+      "Keep the existing GET /items defaults of offset=0 and limit=2."
+    ],
+    "relevant_files": [
+      "inventory.py"
+    ],
+    "edge_cases": [
+      "Offset is exactly the total count (returns empty list).",
+      "Offset is total count minus one (returns only the last item).",
+      "Limit is 0 (returns empty list).",
+      "Total inventory is empty (returns empty list and total: 0)."
+    ],
+    "failure_scenarios": [
+      "The total count is incorrectly reduced to the size of the paginated window.",
+      "An IndexError is raised when offset exceeds list length instead of returning an empty list.",
+      "The endpoint fails to default to the specified offset=0 or limit=2 if parameters are missing."
+    ],
+    "verification": [
+      "Call GET /items and verify items length is 2 and total is correct.",
+      "Call GET /items?offset=1 and verify the first item in the response is the second item in the inventory.",
+      "Call GET /items?offset=9999 and verify items is an empty list and total is the full count."
+    ],
+    "ambiguities": [],
+    "risk": "low",
+    "complexity": "small"
+  },
+  "approval": {
+    "actor": "local-operator",
+    "at": "2026-12-10T18:03:30.760163+00:00",
+    "digest": "e9d16f54ca9247a90fb86cac05991572c97d861cddf5f97421ce98f26c4162c5",
+    "version": 3
+  },
+  "repository_policy": {
+    "branch": "main",
+    "files": [
+      "inventory.py"
+    ],
+    "url": "https://github.com/k7214848-cyber/agentforge-pr-demo"
+  },
+  "model": {
+    "provider": "gemini",
+    "name": "gemini-3-flash-preview"
+  },
+  "prompt_version": "agentforge-workflow-v1",
+  "pipeline": "standard-multi-stage",
+  "timeout_seconds": 300,
+  "sandbox_timeout_seconds": 30,
+  "max_retries": 3,
+  "max_tokens": 60000,
+  "max_estimated_cost_usd": 1.0,
+  "input_usd_per_million": 0.5,
+  "output_usd_per_million": 3.0,
+  "sandbox_image": "agentforge-python:local",
+  "required_regression_passes": 3,
+  "snapshot_sha256": {
+    "README.md": "0737b8709f547dc714482ddf2d463eac82b86f605000d3a3481aec828c74dc7f",
+    "inventory.py": "29bbfa1585374ccb45115bcd8e7714c251641ef2763c660e23083af634a45b9c",
+    "test_inventory.py": "f29b13b1bc444e2b1d9f578fa82d495d8ef8e5525b59f2876ecf92ce612b5890"
+  },
+  "protected_tests": "protected_tests/pagination/cases.json",
+  "verification": [
+    [
+      "python",
+      "-I",
+      "-m",
+      "bandit",
+      "-q",
+      "-r",
+      "/src"
+    ],
+    [
+      "python",
+      "-I",
+      "-m",
+      "pytest",
+      "-c",
+      "/dev/null",
+      "-p",
+      "no:cacheprovider",
+      "-q"
+    ],
+    [
+      "protected_http_oracle"
+    ]
+  ],
+  "dependencies": {
+    "python": "3.11",
+    "fastapi": "0.115.12",
+    "httpx": "0.28.1",
+    "bandit": "1.8.3",
+    "pytest": "8.3.5"
+  }
+}

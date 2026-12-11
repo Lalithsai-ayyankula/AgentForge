@@ -1,0 +1,113 @@
+[
+  {
+    "name": "case_01",
+    "steps": [
+      {
+        "request": {
+          "method": "POST",
+          "path": "/cart/quote",
+          "json": {
+            "lines": [
+              {
+                "cents": 157,
+                "quantity": 1
+              }
+            ],
+            "code": " save10 "
+          }
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "subtotal_cents": 157,
+            "discount_cents": 15,
+            "total_cents": 142
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_02",
+    "steps": [
+      {
+        "request": {
+          "method": "POST",
+          "path": "/cart/quote",
+          "json": {
+            "lines": [
+              {
+                "cents": 101,
+                "quantity": 2
+              },
+              {
+                "cents": 2,
+                "quantity": 1
+              }
+            ],
+            "code": "SAVE10"
+          }
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "subtotal_cents": 204,
+            "discount_cents": 20,
+            "total_cents": 184
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_03",
+    "steps": [
+      {
+        "request": {
+          "method": "POST",
+          "path": "/cart/quote",
+          "json": {
+            "lines": [],
+            "code": "SAVE10"
+          }
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "subtotal_cents": 0,
+            "discount_cents": 0,
+            "total_cents": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_04",
+    "steps": [
+      {
+        "request": {
+          "method": "POST",
+          "path": "/cart/quote",
+          "json": {
+            "lines": [
+              {
+                "cents": 21,
+                "quantity": 1
+              }
+            ],
+            "code": "NOPE"
+          }
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "subtotal_cents": 21,
+            "discount_cents": 0,
+            "total_cents": 21
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "name": "case_01",
+    "steps": [
+      {
+        "request": {
+          "method": "POST",
+          "path": "/transfer?target=99"
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "transferred": false,
+            "source_balance": 10,
+            "target_balance": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_02",
+    "steps": [
+      {
+        "request": {
+          "method": "POST",
+          "path": "/transfer?target=1"
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "transferred": false,
+            "source_balance": 10,
+            "target_balance": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "case_03",
+    "steps": [
+      {
+        "request": {
+          "method": "POST",
+          "path": "/transfer?target=2"
+        },
+        "expect": {
+          "status": 200,
+          "body": {
+            "transferred": true,
+            "source_balance": 7,
+            "target_balance": 5
+          }
+        }
+      }
+    ]
+  }
+]
